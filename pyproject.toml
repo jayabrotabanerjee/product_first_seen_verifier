@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "product-first-seen-verifier"
+version = "0.1.0"
+description = "Find first-seen and first-sellable evidence for marketplace and brand-site product URLs."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+  "requests>=2.31.0",
+  "beautifulsoup4>=4.12.0",
+  "python-dateutil>=2.8.2"
+]
+
+[project.scripts]
+product-first-seen = "product_first_seen.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["product_first_seen*"]
